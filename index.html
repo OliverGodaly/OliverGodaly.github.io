@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oliver Godaly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but sober: an engineering student's portfolio read by recruiters
+   IDEA a financial paper's graphics desk: findings as headlines, figures as printed plates
+   PICTURE the radar tracker from project 1, running live in the first screen
+   COLOUR pink ground, ink, teal for the sensor and truth, claret for estimates
+   TYPE Libre Franklin 800 for headings, Libre Franklin for text
+   LAYOUT name and intro across the top, live radar full width beneath; projects as wide bands */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--paper:light-dark(#fff3ef,#261d19);--ink:light-dark(#1a1817,#f4e9e4);--muted:light-dark(#6b5d58,#b8a8a1);--line:light-dark(#e9c3b8,#4a3a33);--teal:light-dark(#0d7680,#4fb7c1);--claret:light-dark(#990f3d,#ec5e8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:var(--teal)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.small{font-size:14px;color:var(--muted)}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.nav b{font-weight:800;font-size:18px}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:6px 0}
+.nav nav a:hover,.nav nav a:focus-visible{color:var(--claret);text-decoration:underline}
+</style>
+<header class="nav band"><div class="wrap">
+  <b>Oliver Godaly</b>
+  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a><a href="https://github.com/OliverGodaly">GitHub</a></nav>
+</div></header>
+
+<style>
+.hero{padding-bottom:clamp(20px,3vw,40px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.intro h1{font-size:clamp(42px,6.4vw,72px)}
+.intro .sub{font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:14px 0 0;line-height:1.25}
+.intro p.lead{margin:0;max-width:60ch}
+.scope{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--paper);border:1px solid var(--line)}
+.fig{position:relative;min-height:420px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.panel{border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:16px}
+.panel h2{font-size:20px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn:hover,.seg button:hover{border-color:var(--claret)}
+.read{display:grid;grid-template-columns:auto auto;gap:6px 12px;margin:0;font-size:15px}
+.read dt{color:var(--muted)}
+.read dd{margin:0;text-align:right;font-weight:700}
+.meter{height:10px;background:var(--line);position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--claret);width:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.key span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--c)}
+.key .dot::before{width:6px;height:6px;border-radius:50%}
+#probe{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:900px){.scope{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:720px){.intro{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}}
+</style>
+<section class="band hero"><div class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Oliver Godaly</h1>
+      <p class="sub">Engineering Mathematics student at LTH, Lund University</p>
+    </div>
+    <p class="lead">I like taking the maths from lectures and building something that works with it. My projects are about radar tracking, radar signal processing, route planning and digital hardware. The tracker below is project 1, running live in your browser.</p>
+  </div>
+  <div class="scope">
+    <div class="fig"><canvas id="radar" aria-label="Animated radar display: an aircraft flies a turn while a Kalman filter estimates its position from noisy radar measurements"></canvas></div>
+    <div class="panel">
+      <h2>Live: tracking a turning aircraft</h2>
+      <div class="seg" role="group" aria-label="Filter">
+        <button id="m-imm" aria-pressed="true" data-m="imm">IMM</button>
+        <button id="m-lo" aria-pressed="false" data-m="lo">Calm EKF</button>
+        <button id="m-hi" aria-pressed="false" data-m="hi">Agile EKF</button>
+      </div>
+      <dl class="read">
+        <dt>Time</dt><dd class="num" id="r-t">0 s</dd>
+        <dt>Aircraft is</dt><dd id="r-ph">flying straight</dd>
+        <dt>Error now</dt><dd class="num" id="r-e">–</dd>
+        <dt>RMS error this run</dt><dd class="num" id="r-rms">–</dd>
+        <dt>IMM: P(maneuver)</dt><dd class="num" id="r-mu">–</dd>
+      </dl>
+      <div class="meter" aria-hidden="true"><i id="mu-bar"></i></div>
+      <div class="key"><span style="--c:var(--ink)">True path</span><span class="dot" style="--c:var(--muted)">Radar measurements</span><span style="--c:var(--claret)">Estimate</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="b-new">New run</button><button class="btn" id="b-pause">Pause</button></div>
+      <p class="small" style="margin:0">Radar at the origin, 30 m range noise, 0.5° bearing noise, one scan per second. Try the calm EKF: it smooths well but loses the aircraft in the turn.</p>
+    </div>
+  </div>
+  <span id="probe"></span>
+</div></section>
+
+<style>
+.projects{background:var(--paper);border-block:1px solid var(--line)}
+.projects>.wrap>h2{font-size:clamp(32px,4vw,44px);margin-bottom:8px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 48px;padding-block:40px;border-top:1px solid var(--line);align-items:start}
+.proj:nth-of-type(even) .plate{order:-1}
+.proj h3{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
+.proj p{margin:0 0 12px;max-width:62ch}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 24px;margin:18px 0}
+.big div{border-top:3px solid var(--claret);padding-top:8px}
+.big b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big span{font-size:14px;color:var(--muted)}
+.proj ul{margin:0 0 12px;padding-left:20px}
+.proj li{margin-bottom:6px}
+.built{font-size:14px;color:var(--muted)}
+.plate{background:#fff;border:1px solid var(--line);padding:10px;margin:0}
+.plate img{display:block;width:100%;height:auto}
+.plate figcaption{font-size:14px;color:#5a504c;padding:8px 4px 2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:15px;margin:6px 0 12px;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{font-weight:700}
+@media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .plate{order:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+<section class="band projects" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="small" style="margin:0">Four projects in Python and VHDL, each with code, a README and reproducible results. All the code is on <a href="https://github.com/OliverGodaly/projects">GitHub</a>.</p>
+
+  <article class="proj">
+    <div>
+      <h3>1. An IMM filter keeps track through a turn where a single Kalman filter loses it</h3>
+      <p>A radar measures range and bearing to an aircraft that flies straight, makes a 4°/s turn and flies straight again. I implemented an Extended Kalman Filter and an Interacting Multiple Model (IMM) filter that mixes a calm and an agile motion model and works out by itself which one fits.</p>
+      <div class="big">
+        <div><b class="num">79 m</b><span>IMM error on straight legs</span></div>
+        <div><b class="num">101 m</b><span>IMM error in the turn</span></div>
+        <div><b class="num">684 m</b><span>calm EKF error in the turn</span></div>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Method (300 Monte Carlo runs)</th><th class="r">Straight</th><th class="r">Turn</th></tr></thead>
+        <tbody>
+          <tr><td>Raw measurements</td><td class="r">175.9 m</td><td class="r">124.9 m</td></tr>
+          <tr><td>EKF, calm (σa = 1 m/s²)</td><td class="r">74.1 m</td><td class="r">683.9 m</td></tr>
+          <tr><td>EKF, agile (σa = 20 m/s²)</td><td class="r">99.4 m</td><td class="r">95.0 m</td></tr>
+          <tr class="hl"><td>IMM, both models</td><td class="r">79.1 m</td><td class="r">100.9 m</td></tr>
+        </tbody>
+      </table></div>
+      <p class="built">Python, NumPy, Matplotlib. Jacobian-linearised measurement model, Joseph-form covariance update, Markov model switching.</p>
+      <p><a href="https://github.com/OliverGodaly/projects/tree/main/radar-target-tracking">Code and README on GitHub</a></p>
+    </div>
+    <figure class="plate"><img src="img/rmse_and_mode.png" width="1350" height="975" alt="Position error over time for raw measurements, two EKFs and the IMM, with the IMM's maneuver probability rising during the turn"><figcaption>The IMM's probability of the maneuver model (bottom) rises when the turn starts and falls when it ends.</figcaption></figure>
+  </article>
+
+  <article class="proj">
+    <div>
+      <h3>2. Finding two small drones in raw FMCW radar data</h3>
+      <p>I simulated an X-band FMCW radar watching two drones, a person, a car and a building, and built the full processing chain from the raw beat signal: windowing, range FFT, Doppler FFT, a 2D cell-averaging CFAR detector and peak grouping.</p>
+      <div class="big">
+        <div><b class="num">5 / 5</b><span>targets found in all 200 test frames</span></div>
+        <div><b class="num">0.115</b><span>false alarms per frame (32 768 cells)</span></div>
+        <div><b class="num">1 m</b><span>range resolution, 2.34 m/s in velocity</span></div>
+      </div>
+      <ul>
+        <li>Every detection lands within one resolution cell of the true range and velocity.</li>
+        <li>The CFAR threshold adapts to local noise, but next to strong targets it rises by more than 20 dB and could hide a weak drone. That is the known weakness of CA-CFAR, and ordered-statistic CFAR is the usual fix.</li>
+      </ul>
+      <p class="built">Python, NumPy, SciPy. 150 MHz sweep, 256 samples × 128 chirps per frame, Pfa = 10⁻⁶.</p>
+      <p><a href="https://github.com/OliverGodaly/projects/tree/main/fmcw-radar-processing">Code and README on GitHub</a></p>
+    </div>
+    <figure class="plate"><img src="img/range_doppler.png" width="1350" height="930" alt="Range-Doppler map with five detected targets circled and labelled"><figcaption>Range-Doppler map. Circles are CFAR detections; labels show the true targets.</figcaption></figure>
+  </article>
+
+  <article class="proj">
+    <div>
+      <h3>3. A 7% longer route lets a UAV slip past three radars undetected</h3>
+      <p>A UAV crosses 20 km of hilly terrain at 60 m above the ground. I computed each radar's line of sight over the terrain, turned the radar equation into a detection probability per look, and used A* to find the route that maximises the chance of staying unseen.</p>
+      <div class="big">
+        <div><b class="num">0% → 92%</b><span>chance of staying undetected</span></div>
+        <div><b class="num">+1.2 km</b><span>18.4 km becomes 19.6 km</span></div>
+        <div><b class="num">1.7 km</b><span>closest pass to a radar, hidden by a ridge</span></div>
+      </div>
+      <ul>
+        <li>Taking −ln(1 − Pd) as the cost of each cell turns "maximise the probability of no detection" into a shortest-path problem that A* solves exactly.</li>
+        <li>The safe route passes closer to two radars than the shortest one does, because the hills block their view.</li>
+      </ul>
+      <p class="built">Python, NumPy, SciPy. Terrain ray-casting, North's approximation for Pd, A* with an admissible heuristic.</p>
+      <p><a href="https://github.com/OliverGodaly/projects/tree/main/uav-path-planning">Code and README on GitHub</a></p>
+    </div>
+    <figure class="plate"><img src="img/route_map.png" width="1290" height="1200" alt="Shaded terrain map with red radar coverage, the straight shortest route crossing it and the low-observability route going around"><figcaption>Red marks where a radar can see the UAV. Yellow: shortest route. Blue: low-observability route.</figcaption></figure>
+  </article>
+
+  <article class="proj">
+    <div>
+      <h3>4. A sine and cosine core in VHDL, verified for every possible input</h3>
+      <p>A pipelined CORDIC core computes cos θ and sin θ each clock cycle using only adders, shifts and registers, no multipliers. Cores like this sit inside the oscillators and phase rotators of FPGA radar and radio systems. A self-checking GHDL testbench feeds it all 65 536 input phases.</p>
+      <div class="big">
+        <div><b class="num">65 536</b><span>of 65 536 phases checked</span></div>
+        <div><b class="num">1.64 LSB</b><span>max error (rms 0.44 LSB)</span></div>
+        <div><b class="num">104 dBc</b><span>spurious-free dynamic range</span></div>
+      </div>
+      <ul>
+        <li>16 pipeline stages, 18-cycle latency, one result per clock.</li>
+        <li>Quadrant reduction by flipping one bit; the arctan table and gain constant are generated in VHDL at elaboration.</li>
+      </ul>
+      <p class="built">VHDL-2008, GHDL, Python for the error and spectrum analysis.</p>
+      <p><a href="https://github.com/OliverGodaly/projects/tree/main/vhdl-cordic">Code and README on GitHub</a></p>
+    </div>
+    <figure class="plate"><img src="img/cordic_error_spectrum.png" width="1350" height="990" alt="Error of the CORDIC output over all input phases, and the spectrum of the sine output showing 104 dBc SFDR"><figcaption>Top: error of every output in least significant bits. Bottom: spectrum of the sine output.</figcaption></figure>
+  </article>
+</div></section>
+
+<style>
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
+.cv h2{font-size:clamp(30px,3.6vw,40px);margin-bottom:20px}
+.item{padding-block:14px;border-top:1px solid var(--line)}
+.item .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.item b{font-weight:700}
+.item .when{color:var(--muted);font-size:15px;white-space:nowrap}
+.item .role{font-style:italic;margin:2px 0 6px}
+.item p{margin:0;font-size:16px}
+.grades{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;font-size:15px;margin-top:8px}
+.grades span:nth-child(even){text-align:right;white-space:nowrap}
+@media(max-width:820px){.cv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap cv">
+  <div id="experience">
+    <h2>Experience</h2>
+    <div class="item"><div class="row"><b>Göteborgs Nation, Lund</b><span class="when">Sep 2025 – present</span></div>
+      <div class="role">Officer (tjänsteman)</div>
+      <p>Leading and operational role in a student nation run by volunteers, responsible for planning, logistics and communication.</p></div>
+    <div class="item"><div class="row"><b>Rakennusliike Salonen Ab</b><span class="when">Summer 2025</span></div>
+      <div class="role">Summer job, project planning and finance</div>
+      <p>Project planning at a construction company, invoicing, order handling and bookkeeping.</p></div>
+    <div class="item"><div class="row"><b>Burger King</b><span class="when">2021 – 2023</span></div>
+      <div class="role">Crew member, part-time</div>
+      <p>Worked alongside upper secondary school in a fast-paced, high-pressure environment.</p></div>
+    <div class="item"><div class="row"><b>Värpinge Idrottsförening</b><span class="when">Summers 2018 – 2020</span></div>
+      <div class="role">Youth leader, summer camp</div>
+      <p>Led children and young people for three summers, with responsibility for leadership and resolving conflicts.</p></div>
+  </div>
+  <div id="education">
+    <h2>Education</h2>
+    <div class="item"><div class="row"><b>LTH, Lund University</b><span class="when">2025 – present</span></div>
+      <div class="role">MSc in Engineering Mathematics (Civilingenjör i teknisk matematik), 300 credits</div></div>
+    <div class="item"><div class="row"><b>LTH, Lund University</b><span class="when">2024 – 2025</span></div>
+      <div class="role">BSc programme in Computer Engineering (Högskoleingenjör i datateknik)</div>
+      <div class="grades">
+        <span>Digital Systems (EITA15), C and VHDL</span><span>Grade 5</span>
+        <span>Programming in Java (EDAA10)</span><span>Grade 4</span>
+        <span>Computer Communication (EITA60), HTML</span><span>Pass</span>
+        <span>Programming, introductory (EDAA85), Python</span><span>Ongoing</span>
+      </div>
+      <p class="small" style="margin-top:6px">LTH grades run from 3 to 5.</p></div>
+    <div class="item"><div class="row"><b>Polhemskolan, Lund</b><span class="when">2020 – 2023</span></div>
+      <div class="role">Natural Science Programme, programming profile (C#)</div></div>
+    <div class="item"><div class="row"><b>Skills</b></div>
+      <div class="grades">
+        <span>Programming</span><span>C, VHDL, Java, Python, C#, HTML</span>
+        <span>Tools</span><span>Maple, NumPy, SciPy, Matplotlib, GHDL</span>
+        <span>Languages</span><span>Swedish, Finnish, English, German</span>
+      </div></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{font-size:clamp(32px,4vw,44px);margin-bottom:12px}
+.contact a{color:var(--bg);font-weight:700;font-size:clamp(20px,2.4vw,28px);overflow-wrap:anywhere}
+.contact p{margin:0 0 8px;max-width:60ch}
+</style>
+<footer class="band contact" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>I am looking for summer jobs, part-time work and thesis projects in engineering, especially in signal processing, sensors and software.</p>
+  <p><a href="mailto:godalyoliver@gmail.com">godalyoliver@gmail.com</a></p>
+  <p><a href="https://github.com/OliverGodaly">github.com/OliverGodaly</a></p>
+  <p>Based in Lund, Sweden.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const DT=1,SR=30,SB=0.5*Math.PI/180,SPEED=250,WT=4*Math.PI/180,L1=60,TU=30,N=150;
+const truthPath=()=>{const out=[];let x=[30000,8000,-SPEED,0];
+  for(let k=0;k<N;k++){out.push(x.slice());const w=(k>=L1&&k<L1+TU)?WT:0;
+    if(!w){x=[x[0]+x[2]*DT,x[1]+x[3]*DT,x[2],x[3]]}
+    else{const s=Math.sin(w*DT),c=Math.cos(w*DT),[px,py,vx,vy]=x;x=[px+(s*vx-(1-c)*vy)/w,py+((1-c)*vx+s*vy)/w,c*vx-s*vy,s*vx+c*vy]}}
+  return out};
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const gauss=r=>{let u=0;while(u===0)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())};
+const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,a,k)=>s+a*B[k][j],0)));
+const tr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+const add=(A,B)=>A.map((r,i)=>r.map((v,j)=>v+B[i][j]));
+const sc=(A,s)=>A.map(r=>r.map(v=>v*s));
+const mv=(A,x)=>A.map(r=>r.reduce((s,a,k)=>s+a*x[k],0));
+const I4=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+const F=[[1,0,DT,0],[0,1,0,DT],[0,0,1,0],[0,0,0,1]];
+const G=[[DT*DT/2,0],[0,DT*DT/2],[DT,0],[0,DT]];
+const R=[[SR*SR,0],[0,SB*SB]];
+const wrap=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+const ekf=(x,P,q)=>({x:x.slice(),P:P.map(r=>r.slice()),Q:sc(mm(G,tr(G)),q)});
+const predict=f=>{f.x=mv(F,f.x);f.P=add(mm(mm(F,f.P),tr(F)),f.Q)};
+const update=(f,z)=>{const px=f.x[0],py=f.x[1],r2=px*px+py*py,r=Math.sqrt(r2);
+  const H=[[px/r,py/r,0,0],[-py/r2,px/r2,0,0]];
+  const y=[z[0]-r,wrap(z[1]-Math.atan2(py,px))];
+  const S=add(mm(mm(H,f.P),tr(H)),R),det=S[0][0]*S[1][1]-S[0][1]*S[1][0];
+  const Si=[[S[1][1]/det,-S[0][1]/det],[-S[1][0]/det,S[0][0]/det]];
+  const K=mm(mm(f.P,tr(H)),Si),Ky=mv(K,y);
+  f.x=f.x.map((v,i)=>v+Ky[i]);
+  const IKH=add(I4,sc(mm(K,H),-1));
+  f.P=add(mm(mm(IKH,f.P),tr(IKH)),mm(mm(K,R),tr(K)));
+  const m=y[0]*(Si[0][0]*y[0]+Si[0][1]*y[1])+y[1]*(Si[1][0]*y[0]+Si[1][1]*y[1]);
+  return -0.5*m-Math.log(2*Math.PI*Math.sqrt(det))};
+const simulate=seed=>{const r=rng(seed),truth=truthPath();
+  const z=truth.map(s=>[Math.hypot(s[0],s[1])+SR*gauss(r),Math.atan2(s[1],s[0])+SB*gauss(r)]);
+  const r0=z[0][0],b0=z[0][1],x0=[r0*Math.cos(b0),r0*Math.sin(b0),0,0],c=Math.max(SR,r0*SB);
+  const P0=[[4*c*c,0,0,0],[0,4*c*c,0,0],[0,0,9e4,0],[0,0,0,9e4]];
+  const TM=[[0.95,0.05],[0.10,0.90]];
+  const lo=ekf(x0,P0,1),hi=ekf(x0,P0,400),fs=[ekf(x0,P0,1),ekf(x0,P0,400)];
+  let mu=[0.9,0.1];const est={imm:[x0],lo:[x0],hi:[x0]},mus=[mu[1]];
+  for(let k=1;k<N;k++){
+    for(const f of[lo,hi]){predict(f);update(f,z[k])}
+    est.lo.push(lo.x.slice());est.hi.push(hi.x.slice());
+    const cb=[0,1].map(j=>TM[0][j]*mu[0]+TM[1][j]*mu[1]);
+    const mix=[0,1].map(j=>{const w=[0,1].map(i=>TM[i][j]*mu[i]/cb[j]);
+      const xm=fs[0].x.map((v,n)=>w[0]*v+w[1]*fs[1].x[n]);let Pm=sc(fs[0].P,0);
+      for(let i=0;i<2;i++){const d=fs[i].x.map((v,n)=>v-xm[n]);Pm=add(Pm,sc(add(fs[i].P,d.map(a=>d.map(b=>a*b))),w[i]))}
+      return[xm,Pm]});
+    const ll=fs.map((f,j)=>{f.x=mix[j][0];f.P=mix[j][1];predict(f);return update(f,z[k])});
+    const mx=Math.max(...ll),un=cb.map((cv,j)=>cv*Math.exp(ll[j]-mx)),s=un[0]+un[1];
+    mu=un.map(v=>v/s);
+    est.imm.push(fs[0].x.map((v,n)=>mu[0]*v+mu[1]*fs[1].x[n]));mus.push(mu[1])}
+  return{truth,z,est,mus}};
+
+const cv=$('#radar'),ctx=cv.getContext('2d'),probe=$('#probe');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=7,run=simulate(seed),k=reduce?N-1:0,mode='imm',paused=false,acc=0,hold=0,lastT=0,col={},W=0,H=0;
+const pick=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+const readCols=()=>{col={ink:pick('--ink'),muted:pick('--muted'),line:pick('--line'),teal:pick('--teal'),claret:pick('--claret')}};
+const size=()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+const X0=-1.5,X1=32,Y0=-11.5,Y1=10;
+const proj=()=>{const s=Math.min(W/(X1-X0),H/(Y1-Y0))*0.96;return{s,ox:(W-s*(X1-X0))/2,oy:(H-s*(Y1-Y0))/2}};
+const draw=()=>{if(!W)return;const {s,ox,oy}=proj();
+  const P=(x,y)=>[ox+(x/1000-X0)*s,oy+(Y1-y/1000)*s];
+  ctx.clearRect(0,0,W,H);
+  const [rx,ry]=P(0,0);
+  ctx.lineWidth=1;ctx.strokeStyle=col.line;ctx.fillStyle=col.muted;ctx.font='12px "Libre Franklin",sans-serif';
+  for(const rk of[10,20,30]){ctx.beginPath();ctx.arc(rx,ry,rk*s,0,2*Math.PI);ctx.stroke();const lb=rk+' km',tw=ctx.measureText(lb).width,lx=rx+rk*s+4+tw>W-4?rx+rk*s-tw-4:rx+rk*s+4;ctx.fillText(lb,lx,ry-6)}
+  const ang=reduce?0.2:0.35+0.55*Math.sin(performance.now()/1400);
+  const g=ctx.createRadialGradient(rx,ry,0,rx,ry,33*s);g.addColorStop(0,col.teal);g.addColorStop(1,'transparent');
+  ctx.globalAlpha=.12;ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(rx,ry);ctx.arc(rx,ry,33*s,-ang-0.12,-ang+0.12);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+  const z=run.z,t=run.truth,e=run.est[mode];
+  ctx.fillStyle=col.muted;
+  for(let i=0;i<=k;i++){const m=z[i];ctx.globalAlpha=Math.max(.18,1-(k-i)/45);const [a,b]=P(m[0]*Math.cos(m[1]),m[0]*Math.sin(m[1]));ctx.beginPath();ctx.arc(a,b,2.2,0,2*Math.PI);ctx.fill()}
+  ctx.globalAlpha=1;
+  const line=(arr,c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<=k;i++){const [a,b]=P(arr[i][0],arr[i][1]);i?ctx.lineTo(a,b):ctx.moveTo(a,b)}ctx.stroke()};
+  line(t,col.ink,1.6);line(e,col.claret,2.6);
+  const [ex,ey]=P(e[k][0],e[k][1]),[vx,vy]=P(e[k][0]+e[k][2]*20,e[k][1]+e[k][3]*20);
+  ctx.setLineDash([4,4]);ctx.strokeStyle=col.claret;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(vx,vy);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=col.claret;ctx.beginPath();ctx.arc(ex,ey,5.5,0,2*Math.PI);ctx.fill();
+  const [tx,ty]=P(t[k][0],t[k][1]);ctx.strokeStyle=col.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(tx,ty,8,0,2*Math.PI);ctx.stroke();
+  ctx.fillStyle=col.teal;ctx.beginPath();ctx.moveTo(rx,ry-9);ctx.lineTo(rx+8,ry+6);ctx.lineTo(rx-8,ry+6);ctx.closePath();ctx.fill();
+  ctx.fillStyle=col.ink;ctx.fillText('Radar',rx+10,ry+18)};
+const readout=()=>{const e=run.est[mode],t=run.truth;
+  const err=i=>Math.hypot(e[i][0]-t[i][0],e[i][1]-t[i][1]);
+  let ss=0;for(let i=0;i<=k;i++)ss+=err(i)**2;
+  $('#r-t').textContent=k+' s';
+  $('#r-ph').textContent=(k>=L1&&k<L1+TU)?'turning at 4°/s':'flying straight';
+  $('#r-e').textContent=Math.round(err(k))+' m';
+  $('#r-rms').textContent=Math.round(Math.sqrt(ss/(k+1)))+' m';
+  const imm=mode==='imm';$('#r-mu').textContent=imm?Math.round(run.mus[k]*100)+'%':'only for IMM';
+  $('#mu-bar').style.width=(imm?run.mus[k]*100:0)+'%'};
+const frame=now=>{const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;
+  if(!paused&&!reduce){if(k<N-1){acc+=dt*10;while(acc>=1&&k<N-1){k++;acc-=1}}else{hold+=dt;if(hold>3){hold=0;seed++;run=simulate(seed);k=0}}}
+  draw();readout();if(!reduce)requestAnimationFrame(frame)};
+for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{mode=b.dataset.m;for(const o of document.querySelectorAll('.seg button'))o.setAttribute('aria-pressed',String(o===b));draw();readout()});
+$('#b-new').addEventListener('click',()=>{seed++;run=simulate(seed);k=reduce?N-1:0;hold=0;draw();readout()});
+$('#b-pause').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'Play':'Pause'});
+const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);
+const mo=new MutationObserver(()=>{readCols();draw()});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readCols();draw()});
+readCols();size();draw();readout();
+if(!reduce)requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
